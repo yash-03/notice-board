@@ -30,7 +30,9 @@ export default function NoticeModal({
           body: initialData.body || "",
           category: initialData.category || "General",
           priority: initialData.priority || "Normal",
-          publishDate: initialData.publishDate || new Date().toISOString().split("T")[0],
+          publishDate: initialData.publishDate
+            ? new Date(initialData.publishDate).toISOString().split("T")[0]
+            : new Date().toISOString().split("T")[0],
           image: initialData.image || "",
         });
       } else {
@@ -109,9 +111,8 @@ export default function NoticeModal({
               value={formData.title}
               onChange={handleChange}
               placeholder="e.g. Annual Company Retreat Announcement"
-              className={`w-full rounded-xl border ${
-                errors.title ? "border-red-500 ring-1 ring-red-500" : "border-zinc-200 dark:border-zinc-800"
-              } bg-zinc-50/50 px-3.5 py-2.5 text-sm text-zinc-800 placeholder-zinc-400 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:bg-zinc-950/50 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:bg-zinc-950`}
+              className={`w-full rounded-xl border ${errors.title ? "border-red-500 ring-1 ring-red-500" : "border-zinc-200 dark:border-zinc-800"
+                } bg-zinc-50/50 px-3.5 py-2.5 text-sm text-zinc-800 placeholder-zinc-400 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:bg-zinc-950/50 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:bg-zinc-950`}
             />
             {errors.title && <p className="mt-1 text-xs text-red-500">{errors.title}</p>}
           </div>
@@ -193,9 +194,8 @@ export default function NoticeModal({
               value={formData.body}
               onChange={handleChange}
               placeholder="Write the full details of your announcement here..."
-              className={`w-full resize-none rounded-xl border ${
-                errors.body ? "border-red-500 ring-1 ring-red-500" : "border-zinc-200 dark:border-zinc-800"
-              } bg-zinc-50/50 p-3.5 text-sm text-zinc-800 placeholder-zinc-400 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:bg-zinc-950/50 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:bg-zinc-950`}
+              className={`w-full resize-none rounded-xl border ${errors.body ? "border-red-500 ring-1 ring-red-500" : "border-zinc-200 dark:border-zinc-800"
+                } bg-zinc-50/50 p-3.5 text-sm text-zinc-800 placeholder-zinc-400 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:bg-zinc-950/50 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:bg-zinc-950`}
             />
             {errors.body && <p className="mt-1 text-xs text-red-500">{errors.body}</p>}
           </div>
