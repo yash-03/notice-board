@@ -1,20 +1,39 @@
-const notices = [];
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@prisma/client";
+const connectionString = `${process.env.DATABASE_URL}`;
+const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
 
 export async function getAllNotices() {
-    return notices;
+    return await prisma.$queryRaw`
+        SELECT * FROM "Notice"
+        ORDER BY 
+            CASE priority
+                WHEN 'Urgent' THEN 1
+                WHEN 'Normal' THEN 2
+                ELSE 3
+            END ASC,
+            "publishDate" DESC;
+    `;
 }
 
 export async function addNotice(notice) {
-    notices.push({ ...notice, id: Date.now().toString() });
-    return notice;
+    return await prisma.notice.create({
+        data: notice,
+    });
 }
 
 export async function updateNotice(id, notice) {
-    const updatedNotices = notices.map((n) => (n.id === id ? notice : n));
-    return updatedNotices;
+    const { id: _, ...dataWithoutId } = notice;
+    return await prisma.notice.update({
+        where: { id },
+        data: dataWithoutId,
+    });
 }
 
 export async function deleteNotice(id) {
-    const updatedNotices = notices.filter((notice) => notice.id !== id);
-    return true;
+    return await prisma.notice.delete({
+        where: { id },
+    });
 }
