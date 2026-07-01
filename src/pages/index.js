@@ -175,7 +175,7 @@ export default function Home() {
   // Stats
   const totalNoticesCount = notices.length;
   const highPriorityCount = notices.filter(
-    (n) => n.priority?.toLowerCase() === "high"
+    (n) => n.priority?.toLowerCase() === "high" || n.priority?.toLowerCase() === "urgent"
   ).length;
 
   return (
@@ -257,7 +257,7 @@ export default function Home() {
                   {highPriorityCount}
                 </p>
                 <p className="text-xs font-medium text-indigo-200/70">
-                  High Priority
+                  Urgent Priority
                 </p>
               </div>
             </div>

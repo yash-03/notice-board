@@ -3,10 +3,11 @@ import React from "react";
 export default function NoticeCard({ notice, onEdit, onDelete }) {
   const getPriorityStyles = (priority) => {
     switch (priority?.toLowerCase()) {
+      case "urgent":
       case "high":
         return "bg-red-500/10 text-red-600 border-red-500/20 dark:bg-red-500/20 dark:text-red-300 dark:border-red-500/30";
+      case "normal":
       case "medium":
-        return "bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30";
       case "low":
         return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30";
       default:
@@ -16,10 +17,11 @@ export default function NoticeCard({ notice, onEdit, onDelete }) {
 
   const getPriorityDot = (priority) => {
     switch (priority?.toLowerCase()) {
+      case "urgent":
       case "high":
         return "bg-red-500 animate-pulse";
+      case "normal":
       case "medium":
-        return "bg-amber-500";
       case "low":
         return "bg-emerald-500";
       default:

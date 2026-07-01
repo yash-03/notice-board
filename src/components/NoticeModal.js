@@ -6,7 +6,7 @@ export default function NoticeModal({
   onSubmit,
   initialData = null,
   isSubmitting = false,
-  categories = ["General", "Urgent", "Events", "HR", "Technical", "Maintenance"],
+  categories = ["Exam", "Event", "General"],
 }) {
   const isEditMode = Boolean(initialData);
 
@@ -14,7 +14,7 @@ export default function NoticeModal({
     title: "",
     body: "",
     category: "General",
-    priority: "Medium",
+    priority: "Normal",
     publishDate: new Date().toISOString().split("T")[0],
     image: "",
   };
@@ -29,7 +29,7 @@ export default function NoticeModal({
           title: initialData.title || "",
           body: initialData.body || "",
           category: initialData.category || "General",
-          priority: initialData.priority || "Medium",
+          priority: initialData.priority || "Normal",
           publishDate: initialData.publishDate || new Date().toISOString().split("T")[0],
           image: initialData.image || "",
         });
@@ -146,9 +146,8 @@ export default function NoticeModal({
                 onChange={handleChange}
                 className="w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-3.5 py-2.5 text-sm text-zinc-800 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-950/50 dark:text-zinc-100 dark:focus:bg-zinc-950"
               >
-                <option value="High">High Priority</option>
-                <option value="Medium">Medium Priority</option>
-                <option value="Low">Low Priority</option>
+                <option value="Normal">Normal Priority</option>
+                <option value="Urgent">Urgent Priority</option>
               </select>
             </div>
           </div>

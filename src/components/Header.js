@@ -8,7 +8,7 @@ export default function Header({
   selectedPriority,
   setSelectedPriority,
   onOpenAddModal,
-  categories = ["General", "Urgent", "Events", "HR", "Technical", "Maintenance"],
+  categories = ["Exam", "Event", "General"],
 }) {
   return (
     <header className="sticky top-0 z-30 w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80 transition-colors">
@@ -81,9 +81,8 @@ export default function Header({
             className="rounded-xl border border-zinc-200 bg-zinc-50/50 px-3 py-2 text-sm text-zinc-700 transition-all focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:focus:border-indigo-400"
           >
             <option value="All">All Priorities</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Low">Low</option>
+            <option value="Normal">Normal</option>
+            <option value="Urgent">Urgent</option>
           </select>
 
           {/* Add Notice Button */}
